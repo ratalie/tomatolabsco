@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useState } from "react";
 
-const GOOGLE_SCRIPT_URL = "PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE";
+const GOOGLE_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbxPfscUjvAvXW5h0S8usquNcqE_FoVbU2UKDnHUpohlPmvclqAtxSptVpTssHoqgsnc/exec";
 
 export default function Home() {
   const [formStatus, setFormStatus] = useState<
@@ -15,11 +16,14 @@ export default function Home() {
     setFormStatus("sending");
     const form = e.currentTarget;
     const data = new FormData(form);
+    const params = new URLSearchParams();
+    data.forEach((value, key) => params.append(key, value.toString()));
 
     try {
       await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
-        body: data,
+        body: params.toString(),
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
         mode: "no-cors",
       });
       setFormStatus("sent");
@@ -31,21 +35,38 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col font-sans">
-      {/* Hero — full viewport, bold */}
-      <section className="bg-tomato text-white min-h-screen flex flex-col justify-center px-6 relative overflow-hidden">
-        {/* Decorative circle */}
+      {/* Header */}
+      <header className="bg-white border-b border-gray-100 px-6 py-4">
+        <div className="max-w-5xl mx-auto flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Image
+              src="/tomato.jpg"
+              alt="TomatoLabs"
+              width={40}
+              height={40}
+            />
+            <span className="text-sm font-semibold text-gray-900 tracking-wide">
+              TomatoLabs
+            </span>
+          </div>
+          <nav className="hidden sm:flex gap-6 text-sm text-gray-500">
+            <a href="#what-we-do" className="hover:text-tomato transition">
+              Services
+            </a>
+            <a href="#contact" className="hover:text-tomato transition">
+              Contact
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="bg-tomato text-white py-24 sm:py-32 px-6 relative overflow-hidden">
         <div className="absolute -right-32 -top-32 w-[500px] h-[500px] rounded-full bg-white/5" />
         <div className="absolute -left-20 -bottom-20 w-[300px] h-[300px] rounded-full bg-white/5" />
 
         <div className="max-w-4xl mx-auto w-full relative z-10">
-          <Image
-            src="/tomato.jpg"
-            alt="TomatoLabs"
-            width={64}
-            height={64}
-            className="rounded mb-12"
-          />
-          <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold leading-[1.05] tracking-tight mb-8">
+          <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold leading-[1.05] tracking-tight mb-6">
             Technology
             <br />
             &amp; IP Advisory
@@ -54,7 +75,7 @@ export default function Home() {
             Strategic consulting for tech firms on critical matters, complex
             deals, and intellectual property.
           </p>
-          <div className="mt-12 flex gap-4">
+          <div className="mt-10 flex gap-4">
             <a
               href="#what-we-do"
               className="bg-white text-tomato font-semibold px-8 py-3.5 rounded-full hover:bg-gray-100 transition text-sm tracking-wide"
@@ -188,21 +209,32 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="bg-gray-950 text-white py-10 px-6">
-        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <Image
-              src="/tomato.jpg"
-              alt="TomatoLabs"
-              width={32}
-              height={32}
-              className="rounded"
-            />
-            <span className="text-sm font-medium">TomatoLabs</span>
+        <div className="max-w-5xl mx-auto">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 mb-6">
+            <div className="flex items-center gap-3">
+              <div className="bg-white rounded-lg p-1.5">
+                <Image
+                  src="/tomato.jpg"
+                  alt="TomatoLabs"
+                  width={28}
+                  height={28}
+                />
+              </div>
+              <span className="text-sm font-medium">TomatoLabs</span>
+            </div>
+            <p className="text-xs text-gray-500">
+              Innovation &middot; Intellectual Property &middot; Technology
+              Strategy
+            </p>
           </div>
-          <p className="text-xs text-gray-500">
-            Innovation &middot; Intellectual Property &middot; Technology
-            Strategy
-          </p>
+          <div className="border-t border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p className="text-xs text-gray-500">
+              Barcelona, Spain &middot; Lima, Peru &middot; Miami, FL
+            </p>
+            <p className="text-xs text-gray-600">
+              &copy; {new Date().getFullYear()} TomatoLabs
+            </p>
+          </div>
         </div>
       </footer>
     </div>
